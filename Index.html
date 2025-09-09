@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYAN AMIR - Sales Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0A0F1C 0%, #1B1F2A 50%, #0F1419 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 174, 239, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 198, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(0, 174, 239, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "left center right"
+                "bottom bottom bottom";
+            grid-template-columns: 320px 1fr 280px;
+            grid-template-rows: 1fr auto;
+            min-height: 100vh;
+            gap: 25px;
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Center Area */
+        .center-area {
+            grid-area: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .orb-container {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .neon-orb {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(0, 255, 198, 0.8) 0%, 
+                rgba(0, 174, 239, 0.6) 40%, 
+                rgba(0, 174, 239, 0.2) 70%, 
+                transparent 100%);
+            border-radius: 50%;
+            position: relative;
+            animation: orbPulse 4s ease-in-out infinite;
+            filter: blur(1px);
+        }
+
+        .neon-orb::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: conic-gradient(from 0deg, 
+                transparent, 
+                rgba(0, 255, 198, 0.4), 
+                transparent, 
+                rgba(0, 174, 239, 0.4), 
+                transparent);
+            border-radius: 50%;
+            animation: orbRotate 8s linear infinite;
+            z-index: -1;
+        }
+
+        .neon-orb::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(0, 255, 198, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: innerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes orbRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes innerGlow {
+            from { opacity: 0.3; }
+            to { opacity: 0.8; }
+        }
+
+        .name-title {
+            text-align: center;
+            position: relative;
+        }
+
+        .name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00FFC6 0%, #00AEEF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 198, 0.5);
+            animation: nameGlow 2s ease-in-out infinite alternate;
+        }
+
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #B8BCC8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes nameGlow {
+            from { text-shadow: 0 0 30px rgba(0, 255, 198, 0.3); }
+            to { text-shadow: 0 0 40px rgba(0, 255, 198, 0.7); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Left Panel */
+        .left-panel {
+            grid-area: left;
+            background: rgba(15, 20, 25, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(0, 174, 239, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #1a237e 0%, #00AEEF 100%);
+            color: white;
+            border: none;
+            padding: 18px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 198, 0.4);
+            background: linear-gradient(135deg, #00AEEF 0%, #00FFC6 100%);
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #00FFC6 0%, #00AEEF 100%);
+            box-shadow: 0 6px 20px rgba(0, 255, 198, 0.5);
+            transform: scale(1.02);
+        }
+
+        .content-area {
+            color: #E2E4E9;
+            line-height: 1.7;
+        }
+
+        .content-section {
+            display: none;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .content-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+            color: #00FFC6;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 174, 239, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #00FFC6;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover, .education-item:hover {
+            background: rgba(0, 255, 198, 0.15);
+            transform: translateX(5px);
+        }
+
+        .experience-item h4, .education-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: #00AEEF;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(0, 174, 239, 0.2) 0%, rgba(0, 255, 198, 0.2) 100%);
+            border: 1px solid rgba(0, 255, 198, 0.3);
+            padding: 12px 16px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(0, 255, 198, 0.3) 0%, rgba(0, 174, 239, 0.3) 100%);
+            box-shadow: 0 4px 15px rgba(0, 255, 198, 0.3);
+        }
+
+        /* Right Panel */
+        .right-panel {
+            grid-area: right;
+            background: rgba(15, 20, 25, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(0, 174, 239, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .right-panel h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 25px;
+            color: #00FFC6;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-item {
+            margin-bottom: 18px;
+            padding: 15px;
+            background: rgba(0, 174, 239, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 198, 0.1);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 255, 198, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 255, 198, 0.2);
+        }
+
+        .contact-item strong {
+            color: #00AEEF;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: #00FFC6;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 255, 198, 0.6);
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            grid-area: bottom;
+            background: rgba(10, 15, 28, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(0, 174, 239, 0.3);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .achievement-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #00FFC6;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(50, end), neonBlink 1s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes neonBlink {
+            from, to { 
+                border-color: #00FFC6;
+                filter: drop-shadow(0 0 8px #00FFC6);
+            }
+            50% { 
+                border-color: transparent;
+                filter: none;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-areas: 
+                    "center"
+                    "left"
+                    "right"
+                    "bottom";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto auto;
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .name {
+                font-size: 2.5rem;
+            }
+
+            .neon-orb {
+                width: 180px;
+                height: 180px;
+            }
+
+            .nav-btn {
+                font-size: 14px;
+                padding: 15px 20px;
+            }
+        }
+
+        /* Additional glow effects */
+        .glow-effect {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 198, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatingGlow 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatingGlow {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-effect" style="top: 20%; left: 10%;"></div>
+    <div class="glow-effect" style="top: 60%; left: 85%; animation-delay: -2s;"></div>
+    
+    <div class="container">
+        <!-- Center Area -->
+        <div class="center-area">
+            <div class="orb-container">
+                <div class="neon-orb"></div>
+            </div>
+            <div class="name-title">
+                <h1 class="name">AYAN AMIR</h1>
+                <p class="title">Sales Specialist</p>
+            </div>
+        </div>
+
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showContent('about')">About</button>
+                <button class="nav-btn" onclick="showContent('experience')">Experience</button>
+                <button class="nav-btn" onclick="showContent('education')">Education</button>
+            </div>
+            
+            <div class="content-area">
+                <div id="about" class="content-section active">
+                    <h3>Profile</h3>
+                    <p>Motivated and detail-oriented professional with strong communication and interpersonal skills, experienced in handling clients both online and in-person. Over 2 years of client coordination, sales, and customer interaction through platforms like Upwork. Fluent in English and Urdu. Skilled in graphic design and visual communication.</p>
+                    
+                    <h3>Core Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-tag">Customer Support</div>
+                        <div class="skill-tag">English & Urdu</div>
+                        <div class="skill-tag">CRM & Data Entry</div>
+                        <div class="skill-tag">Problem Solving</div>
+                        <div class="skill-tag">Negotiation</div>
+                        <div class="skill-tag">Active Listening</div>
+                        <div class="skill-tag">Multitasking</div>
+                        <div class="skill-tag">Phone Etiquette</div>
+                        <div class="skill-tag">Graphic Design</div>
+                    </div>
+                </div>
+                
+                <div id="experience" class="content-section">
+                    <h3>Experience</h3>
+                    <div class="experience-item">
+                        <h4>Congent Software House, Karachi</h4>
+                        <p><strong>Customer Interaction / Sales Support</strong></p>
+                        <p><em>Jan 2022 – May 2024</em></p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Managed 50+ international clients via Upwork with 95% satisfaction rate</li>
+                            <li>Secured $1750+ in projects</li>
+                            <li>Addressed design-related complaints promptly</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <h4>DME Campaign (Braces Campaign)</h4>
+                        <p><strong>Outreach & Customer Coordinator</strong></p>
+                        <p><em>Nov 2024 – Apr 2025</em></p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Conducted outreach and engagement, targeting potential clients</li>
+                            <li>Managed inquiries and appointments</li>
+                            <li>Achieved high conversion rate by communicating campaign benefits</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="education" class="content-section">
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <h4>Intermediate (Commerce)</h4>
+                        <p><strong>Govt. College of Commerce & Economics, Karachi</strong></p>
+                        <p><em>BIEK, 2023</em></p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Matriculation (Computer Science)</h4>
+                        <p><strong>Mama Baby Care School, Karachi</strong></p>
+                        <p><em>2021 - Grade A (676/850)</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <h3>Contact</h3>
+            
+            <div class="contact-item">
+                <strong>📞 Phone</strong><br>
+                <a href="tel:0324-7733639">0324-7733639</a>
+            </div>
+            
+            <div class="contact-item">
+                <strong>✉️ Email</strong><br>
+                <a href="mailto:ayanamir557@gmail.com">ayanamir557@gmail.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <strong>🎨 Portfolio</strong><br>
+                <a href="https://www.behance.net/ayanamir7" target="_blank">Behance Portfolio</a>
+            </div>
+            
+            <div class="contact-item">
+                <strong>📍 Location</strong><br>
+                Plot No 108, Block C<br>
+                PECHS, Karachi
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <div class="achievement-text">
+                <span id="achievement-display" class="typewriter"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function showContent(section) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Achievement cycling animation
+        const achievements = [
+            "⭐ 5-star rated on Upwork for design responsiveness",
+            "💰 Generated $1750+ in freelance sales within 4 months",
+            "🎨 Delivered 25+ design projects (logos, social media kits)",
+            "👥 Managed 50+ international clients with 95% satisfaction",
+            "🚀 Achieved high conversion rate in DME Campaign"
+        ];
+
+        let currentAchievement = 0;
+        const achievementDisplay = document.getElementById('achievement-display');
+
+        function typeWriter(text, element, callback) {
+            element.textContent = '';
+            element.classList.remove('typewriter');
+            element.style.borderRight = '3px solid #00FFC6';
+            element.style.filter = 'drop-shadow(0 0 8px #00FFC6)';
+            
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        element.style.borderRight = 'none';
+                        element.style.filter = 'none';
+                        if (callback) callback();
+                    }, 1500);
+                }
+            }, 60);
+        }
+
+        function cycleAchievements() {
+            typeWriter(achievements[currentAchievement], achievementDisplay, () => {
+                setTimeout(() => {
+                    currentAchievement = (currentAchievement + 1) % achievements.length;
+                    cycleAchievements();
+                }, 2500);
+            });
+        }
+
+        // Start achievement cycling when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                cycleAchievements();
+            }, 1500);
+        });
+
+        // Dynamic background effects
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '2px';
+            particle.style.height = '2px';
+            particle.style.backgroundColor = Math.random() > 0.5 ? '#00FFC6' : '#00AEEF';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.opacity = '0.6';
+            particle.style.boxShadow = `0 0 6px ${particle.style.backgroundColor}`;
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            particle.style.zIndex = '0';
+            
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { 
+                    transform: 'translateY(0px) rotate(0deg)', 
+                    opacity: 0.6 
+                },
+                { 
+                    transform: `translateY(-${window.innerHeight + 100}px) rotate(360deg)`, 
+                    opacity: 0 
+                }
+            ], {
+                duration: 4000 + Math.random() * 3000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => {
+                particle.remove();
+            };
+        }
+
+        // Create floating particles periodically
+        setInterval(createParticle, 800);
+
+        // Mouse movement parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const orb = document.querySelector('.neon-orb');
+            if (orb) {
+                orb.style.transform = `translate(${mouseX * 10}px, ${mouseY * 10}px)`;
+            }
+            
+            const glowEffects = document.querySelectorAll('.glow-effect');
+            glowEffects.forEach((glow, index) => {
+                const speed = (index + 1) * 5;
+                glow.style.transform = `translate(${-50 + mouseX * speed}%, ${-50 + mouseY * speed}%)`;
+            });
+        });
+    </script>
+</body>
+</html>
